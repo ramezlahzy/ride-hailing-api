@@ -7,10 +7,14 @@ services:
       - "8080:8080"
     depends_on:
       - db
+      - mongodb
     environment:
       - spring.datasource.url=jdbc:postgresql://db:5432/commerce
       - spring.datasource.username=postgres
       - spring.datasource.password=1234
+      - spring.data.mongodb.host=mongodb
+      - spring.data.mongodb.port=27017
+      - spring.data.mongodb.database=commerce
     restart: always
   db:
     image: postgres
@@ -21,3 +25,13 @@ services:
       - POSTGRES_PASSWORD=1234
       - POSTGRES_DB=commerce
     restart: always
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: always
+
+volumes:
+  mongodb_data:

@@ -3,6 +3,7 @@ package com.example.demo.controllers;
 import com.example.demo.models.Captain;
 import com.example.demo.services.CaptainService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -39,7 +40,8 @@ public class CaptainController {
     }
 
     @GetMapping("/filterByLicenseNumber")
-    public Captain getCaptainByLicenseNumber(@RequestParam String licenseNumber) {
-        return captainService.getCaptainByLicenseNumber(licenseNumber);
+    public ResponseEntity<Captain> getCaptainByLicenseNumber(@RequestParam String licenseNumber) {
+        Captain captain = captainService.getCaptainByLicenseNumber(licenseNumber);
+        return ResponseEntity.ok(captain); // This will return 200 OK with null body if captain is null
     }
 }
