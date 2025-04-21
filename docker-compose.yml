@@ -9,12 +9,12 @@ services:
       - db
       - mongodb
     environment:
-      - spring.datasource.url=jdbc:postgresql://db:5432/commerce
+      - spring.datasource.url=jdbc:postgresql://db:5432/RideDB
       - spring.datasource.username=postgres
       - spring.datasource.password=1234
       - spring.data.mongodb.host=mongodb
       - spring.data.mongodb.port=27017
-      - spring.data.mongodb.database=commerce
+      - spring.data.mongodb.database=RatingDB
     restart: always
   db:
     image: postgres
@@ -23,7 +23,7 @@ services:
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=1234
-      - POSTGRES_DB=commerce
+      - POSTGRES_DB=RideDB
     restart: always
   mongodb:
     image: mongo
@@ -32,5 +32,16 @@ services:
     volumes:
       - mongodb_data:/data/db
     restart: always
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_BASICAUTH=false
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_MONGODB_PORT=27017
+    depends_on:
+      - mongodb
 volumes:
   mongodb_data:
